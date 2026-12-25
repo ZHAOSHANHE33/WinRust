@@ -101,6 +101,7 @@ pub(super) fn pick_day() -> (i32, i32, i32) {
 
 /// The heading over the reminders: the picked day, with its name or kind when the user's file marks it. The name needs the
 /// room of the word "Reminders".
+#[allow(dead_code)]
 pub(super) fn day_heading(picked: (i32, i32, i32), day: Option<&crate::days::Day>) -> String {
     let date = format!("{} {}", picked.2, month_title(picked.0, picked.1));
     let Some(day) = day else {
