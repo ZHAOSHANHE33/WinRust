@@ -22,6 +22,7 @@ thread_local! {
 
 pub(crate) use bar::paint;
 pub(crate) use icons::{
+    count_badge,
     CHARGING, SAVER, app_mark, battery_color, fill, icon_of, mark_colors, set_mark_color,
     task_icon, text, tray_attention,
 };

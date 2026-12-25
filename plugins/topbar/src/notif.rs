@@ -16,7 +16,7 @@ pub struct Note {
 }
 
 /// How many the panel shows.
-pub const ROWS: usize = 3;
+pub const ROWS: usize = 6; // patched: show more notifications
 
 /// None: not read yet or Windows does not let us.
 pub static LIST: Mutex<Option<Vec<Note>>> = Mutex::new(None);
@@ -140,7 +140,7 @@ fn fresh(seen: &mut Option<Seen>, now: &[Note]) -> Vec<Note> {
 /// Whether a pop-up may show now: not over a game, a presentation, in quiet hours or under "Do not disturb".
 pub fn welcome() -> bool {
     let mut quns = 0;
-    !crate::quiet::on() && unsafe { windows_sys::Win32::UI::Shell::SHQueryUserNotificationState(&mut quns) < 0 || quns == 5 } // QUNS_ACCEPTS_NOTIFICATIONS
+    !crate::quiet::on() && unsafe { windows_sys::Win32::UI::Shell::SHQueryUserNotificationState(&mut quns) < 0 || quns == 5 || quns == 0 } // patched: QUNS_ACCEPTS_NOTIFICATIONS or QUNS_UNKNOWN
 }
 
 /// How long to wait before reading the toast list again while nothing changes (#2027): four seconds for the first

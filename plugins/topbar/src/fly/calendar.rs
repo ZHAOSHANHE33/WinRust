@@ -115,13 +115,17 @@ pub(super) fn day_heading(picked: (i32, i32, i32), day: Option<&crate::days::Day
 }
 
 /// The input pill, its Add button, and the delete button of reminder row `i`.
+#[allow(dead_code)]
 pub(super) fn rem_input(w: i32) -> RECT { r(16, CAL_H + 38, w - 108, CAL_H + 68) }
 
+#[allow(dead_code)]
 pub(super) fn rem_add(w: i32) -> RECT { r(w - 66, CAL_H + 38, w - 16, CAL_H + 68) }
 
+#[allow(dead_code)]
 pub(super) fn rem_del(w: i32, i: i32) -> RECT { r(w - 44, CAL_H + 74 + 30 * i, w - 18, CAL_H + 100 + 30 * i) }
 
 /// Adds what is typed as a reminder for the picked day (Enter / the Add button).
+#[allow(dead_code)]
 pub(super) fn rem_commit() {
     let text = REM_TEXT.take();
     let now = crate::rem::now();
