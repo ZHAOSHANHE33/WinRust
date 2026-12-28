@@ -254,7 +254,7 @@ pub(crate) unsafe fn app_pill(dc: HDC, r: RECT, along: i32, wins: &[HWND], col: 
 }
 
 /// A red pill with a number over the icon's top right corner.
-unsafe fn count_badge(dc: HDC, x: i32, y: i32, size: i32, label: &str) {
+pub(crate) unsafe fn count_badge(dc: HDC, x: i32, y: i32, size: i32, label: &str) {
     let h = sc(14).max(9);
     let w = (sc(7) * label.len() as i32 + sc(6)).max(h);
     let l = x + size - w / 2 - sc(2);

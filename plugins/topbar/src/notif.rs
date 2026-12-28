@@ -31,7 +31,7 @@ pub struct Note {
     pub text: String,
 }
 
-pub const ROWS: usize = 3;
+pub const ROWS: usize = 6; // patched: show more notifications
 pub static LIST: Mutex<Option<Vec<Note>>> = Mutex::new(None);
 pub static FRESH: Mutex<Vec<Note>> = Mutex::new(Vec::new());
 static LAST_SNAP: Mutex<Option<Snapshot>> = Mutex::new(None);
